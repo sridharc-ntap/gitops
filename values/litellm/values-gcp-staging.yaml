@@ -1,0 +1,40 @@
+monolith:
+  enabled: false
+
+masterKey:
+  secretName: litellm-master-key-secret
+  secretKey: master-key
+
+database:
+  writer:
+    host: "10.78.0.3"
+    port: 5432
+    dbname: "litellm-staging"
+    passwordSecret:
+      name: litellm-staging-db-secret
+      usernameKey: username
+      passwordKey: password
+
+migrationJob:
+  hooks:
+    helm:
+      enabled: false
+    argocd:
+      enabled: true
+
+gateway:
+  enabled: true
+  hpa:
+    enabled: false
+  config:
+    create: true
+    proxy_config:
+      model_list: []
+
+backend:
+  enabled: true
+  hpa:
+    enabled: false
+
+ui:
+  enabled: true

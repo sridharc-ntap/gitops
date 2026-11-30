@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: litellm-staging
+  namespace: gitops
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: litellm-staging
+  sources:
+    - repoURL: https://github.com/BerriAI/litellm.git
+      targetRevision: "1.111.1"
+      path: litellm/deploy/helm/litellm
+      helm:
+        releaseName: litellm
+        valueFiles:
+          - $values/gitops/values/litellm/values-gcp-staging.yaml
+    - repoURL: https://github.com/sridharc-ntap/gitops.git
+      targetRevision: master
+      ref: values
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
