@@ -15,7 +15,7 @@ spec:
       helm:
         releaseName: litellm
         valueFiles:
-          - $values/gitops/values/litellm/values-gcp-staging.yaml
+          - $values/values/litellm/values-gcp-staging.yaml
     - repoURL: https://github.com/sridharc-ntap/gitops.git
       targetRevision: master
       ref: values
