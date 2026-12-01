@@ -5,6 +5,11 @@ masterKey:
   secretName: litellm-master-key-secret
   secretKey: master-key
 
+image:
+  repository: ghcr.io/berriai/litellm
+  tag: "master"
+  pullPolicy: IfNotPresent
+
 database:
   writer:
     host: "	10.18.0.3"
