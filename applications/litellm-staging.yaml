@@ -9,9 +9,9 @@ spec:
     server: https://kubernetes.default.svc
     namespace: litellm-staging
   sources:
-    - repoURL: https://github.com/sridharc-ntap/litellm.git
-      targetRevision: "master"
-      path: deploy/helm/litellm
+    - repoURL: https://github.com/BerriAI/litellm.git
+      targetRevision: "v1.111.1"
+      path: litellm/deploy/helm/litellm
       helm:
         releaseName: litellm
         valueFiles:
