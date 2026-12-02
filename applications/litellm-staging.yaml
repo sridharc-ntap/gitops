@@ -10,7 +10,7 @@ spec:
     namespace: litellm-staging
   sources:
     - repoURL: https://github.com/sridharc-ntap/litellm.git
-      targetRevision: "v1.111.1"
+      targetRevision: "master"
       path: deploy/helm/litellm
       helm:
         releaseName: litellm
