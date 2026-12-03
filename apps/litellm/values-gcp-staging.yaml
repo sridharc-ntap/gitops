@@ -104,10 +104,13 @@ ingress:
   #
   # The target component only answers paths its own route allowlist keeps, so
   # a path here still has to be one that component serves.
-  extraPaths: []
+  extraPaths:
   # - path: /hosted_vllm
   #   pathType: Prefix
   #   service: gateway
+    - path: /docs
+      pathType: Prefix
+      service: gateway
 
 # Per-component ServiceAccounts for gateway, backend, and ui.
 #
