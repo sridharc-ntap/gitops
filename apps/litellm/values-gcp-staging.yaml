@@ -110,13 +110,13 @@ ingress:
   #   service: gateway
     - path: /litellm
       pathType: Prefix
-      service: backend
+      service: litellm-litellm-backend
     - path: /docs
       pathType: Prefix
-      service: gateway
+      service: litellm-litellm-backend
     - path: /openapi.json
       pathType: Exact
-      service: gateway
+      service: litellm-litellm-gateway
 
 # Per-component ServiceAccounts for gateway, backend, and ui.
 #
