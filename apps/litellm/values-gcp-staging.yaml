@@ -264,7 +264,7 @@ billingMetrics:
 # own PostgreSQL (managed or self hosted) and its credentials Secret.
 database:
   writer:
-    host: "10.139.0.3"
+    host: "172.22.0.3"
     port: 5432
     dbname: "litellm-staging"
     schema: ""
@@ -347,7 +347,7 @@ database:
 # `ssl_cert_reqs` / `ssl_ca_certs` query parameters there instead.
 redis:
   cluster: false
-  host: "10.155.137.131"
+  host: "10.69.109.123"
   port: 6379
   ssl: false
   sslCertReqs: ""
@@ -400,6 +400,7 @@ gateway:
             model: vertex_ai/gemini-3.5-flash-lite
             vertex_project: "project-2cd45bec-001a-4a8c-bbd"
             vertex_location: global
+            vertex_credentials: os.environ/VERTEXAI_CREDENTIALS
   # Serve Prometheus /metrics from a `metrics` sidecar container (same image,
   # `python -m litellm.proxy.prometheus_metrics_server`) that aggregates the
   # workers' PROMETHEUS_MULTIPROC_DIR samples over a shared emptyDir, so a
