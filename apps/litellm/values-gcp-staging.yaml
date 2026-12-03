@@ -108,10 +108,18 @@ ingress:
   # - path: /hosted_vllm
   #   pathType: Prefix
   #   service: gateway
+    - path: /litellm
+      pathType: Prefix
+      service: backend
     - path: /docs
       pathType: Prefix
       service: backend
- 
+    - path: /openapi.json
+      pathType: Exact
+      service: backend
+    - path: /swagger
+      pathType: Prefix
+      service: backend
 
 # Per-component ServiceAccounts for gateway, backend, and ui.
 #
