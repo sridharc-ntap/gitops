@@ -108,6 +108,8 @@ ingress:
   # - path: /hosted_vllm
   #   pathType: Prefix
   #   service: gateway
+    - name: DOCS_URL
+      value: /docs
     - path: /litellm
       pathType: Prefix
       service: backend
