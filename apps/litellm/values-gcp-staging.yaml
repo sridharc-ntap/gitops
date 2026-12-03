@@ -108,11 +108,6 @@ ingress:
   # - path: /hosted_vllm
   #   pathType: Prefix
   #   service: gateway
-    - name: DOCS_URL
-      value: /docs
-    - path: /litellm
-      pathType: Prefix
-      service: backend
     - path: /docs
       pathType: Prefix
       service: backend
@@ -673,7 +668,9 @@ backend:
   enabled: true
   logLevel: INFO
   gatewayUrl: ""
-  extraEnv: []
+  extraEnv:
+    - name: DOCS_URL
+      value: /docs
   envConfigMaps: []
   envSecrets:
     - litellm-provider-keys
