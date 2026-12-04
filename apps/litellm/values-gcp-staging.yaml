@@ -391,6 +391,8 @@ gateway:
   config:
     create: true
     proxy_config:
+      litellm_settings:
+        drop_params: True
       model_list:
         - model_name: gpt-5.4-nano
           litellm_params:
