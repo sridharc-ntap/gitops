@@ -273,7 +273,7 @@ billingMetrics:
 # own PostgreSQL (managed or self hosted) and its credentials Secret.
 database:
   writer:
-    host: "10.252.0.3"
+    host: "10.206.0.3"
     port: 5432
     dbname: "litellm-staging"
     schema: ""
@@ -356,7 +356,7 @@ database:
 # `ssl_cert_reqs` / `ssl_ca_certs` query parameters there instead.
 redis:
   cluster: false
-  host: "10.22.184.211"
+  host: "10.130.147.35"
   port: 6379
   ssl: false
   sslCertReqs: ""
@@ -418,7 +418,7 @@ gateway:
   # and a dedicated ClusterIP `<gateway>-metrics` Service; point your scrape
   # config at it. The port has no virtual-key auth: keep it off public ingress.
   metricsServer:
-    enabled: false
+    enabled: true
     port: 4001
     resources:
       requests:
@@ -432,7 +432,7 @@ gateway:
   # target, so the samples carry the `pod` label the per-pod autoscaling
   # queries below group by.
   serviceMonitor:
-    enabled: false
+    enabled: true
     labels: {}
     annotations: {}
     interval: 15s

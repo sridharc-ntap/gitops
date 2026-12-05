@@ -13,7 +13,7 @@ spec:
       targetRevision: "master"
       path: deploy/helm/litellm
       helm:
-        releaseName: litellm
+        releaseName: staging
         valueFiles:
           - $values/apps/litellm/values-gcp-staging.yaml
     - repoURL: https://github.com/sridharc-ntap/gitops.git
