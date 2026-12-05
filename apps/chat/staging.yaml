@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: chat-staging
+  namespace: gitops
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: chat-staging
+  sources:
+    - repoURL: https://github.com/sridharc-ntap/chat.git
+      targetRevision: master
+      path: helm
+      helm:
+        releaseName: staging
+        valueFiles:
+          - $values/apps/chat/values-gcp-staging.yaml
+    - repoURL: https://github.com/sridharc-ntap/gitops.git
+      targetRevision: master
+      ref: values
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

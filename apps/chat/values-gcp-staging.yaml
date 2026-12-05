@@ -1,0 +1,16 @@
+litellm:
+  url: http://litellm-staging.dummydomain.com
+
+secret:
+  name: litellm-secret
+  apiKey: api-key
+
+image:
+  repository: asia-south1-docker.pkg.dev/project-2cd45bec-001a-4a8c-bbd/litellm-repo/chat
+  tag: v0.1.0
+  pullPolicy: IfNotPresent
+
+ingress:
+  enabled: true
+  className: nginx
+  host: chat-staging.dummydomain.com
