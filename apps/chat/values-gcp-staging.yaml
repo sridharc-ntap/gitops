@@ -1,5 +1,5 @@
 litellm:
-  url: http://litellm-staging.dummydomain.com
+  url: http://staging-litellm-gateway.litellm-staging.svc.cluster.local:4000
 
 secret:
   name: litellm-secret
