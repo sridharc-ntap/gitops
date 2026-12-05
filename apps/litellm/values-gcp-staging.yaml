@@ -418,7 +418,7 @@ gateway:
   # and a dedicated ClusterIP `<gateway>-metrics` Service; point your scrape
   # config at it. The port has no virtual-key auth: keep it off public ingress.
   metricsServer:
-    enabled: true
+    enabled: false
     port: 4001
     resources:
       requests:
@@ -432,7 +432,7 @@ gateway:
   # target, so the samples carry the `pod` label the per-pod autoscaling
   # queries below group by.
   serviceMonitor:
-    enabled: true
+    enabled: false
     labels: {}
     annotations: {}
     interval: 15s
