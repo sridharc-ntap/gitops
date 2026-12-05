@@ -1,0 +1,22 @@
+image:
+  repository: cr.fluentbit.io/fluent/fluent-bit
+  tag: 3.2.10
+  pullPolicy: IfNotPresent
+
+elasticsearch:
+  host: elasticsearch.es-kibana.svc.cluster.local
+  port: 9200
+  secretName: es-kibana-credentials
+  passwordKey: elastic-password
+  writerPasswordKey: fluent-bit-password
+  writerUsername: fluent-bit
+  indexPrefix: kubernetes-logs
+  retention: 7d
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi

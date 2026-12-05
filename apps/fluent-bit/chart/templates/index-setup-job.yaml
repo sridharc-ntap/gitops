@@ -1,0 +1,153 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fluent-bit-index-setup
+  labels:
+    app.kubernetes.io/name: fluent-bit-index-setup
+  annotations:
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  backoffLimit: 2
+  activeDeadlineSeconds: 900
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: fluent-bit-index-setup
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: configure-index-lifecycle
+          image: curlimages/curl:8.12.1
+          command:
+            - /bin/sh
+            - -ec
+            - |
+              attempt=0
+              until curl --silent --fail \
+                --user "elastic:${ELASTICSEARCH_PASSWORD}" \
+                "http://${ELASTICSEARCH_HOST}:${ELASTICSEARCH_PORT}/"; do
+                attempt=$((attempt + 1))
+                if [ "$attempt" -ge 120 ]; then
+                  echo "Elasticsearch did not become available" >&2
+                  exit 1
+                fi
+                sleep 5
+              done
+
+              curl --fail --silent --show-error \
+                --user "elastic:${ELASTICSEARCH_PASSWORD}" \
+                --request PUT \
+                --header 'Content-Type: application/json' \
+                --data-binary @/config/writer-role.json \
+                "http://${ELASTICSEARCH_HOST}:${ELASTICSEARCH_PORT}/_security/role/fluent-bit-writer"
+
+              curl --fail --silent --show-error \
+                --user "elastic:${ELASTICSEARCH_PASSWORD}" \
+                --request PUT \
+                --header 'Content-Type: application/json' \
+                --data-raw "{\"password\":\"${FLUENT_BIT_PASSWORD}\",\"roles\":[\"fluent-bit-writer\"],\"full_name\":\"Fluent Bit log shipper\",\"enabled\":true}" \
+                "http://${ELASTICSEARCH_HOST}:${ELASTICSEARCH_PORT}/_security/user/${ELASTICSEARCH_WRITER_USER}"
+
+              curl --fail --silent --show-error \
+                --user "elastic:${ELASTICSEARCH_PASSWORD}" \
+                --request PUT \
+                --header 'Content-Type: application/json' \
+                --data-binary @/config/ilm-policy.json \
+                "http://${ELASTICSEARCH_HOST}:${ELASTICSEARCH_PORT}/_ilm/policy/kubernetes-logs-retention"
+
+              curl --fail --silent --show-error \
+                --user "elastic:${ELASTICSEARCH_PASSWORD}" \
+                --request PUT \
+                --header 'Content-Type: application/json' \
+                --data-binary @/config/index-template.json \
+                "http://${ELASTICSEARCH_HOST}:${ELASTICSEARCH_PORT}/_index_template/kubernetes-logs"
+          env:
+            - name: ELASTICSEARCH_HOST
+              value: {{ .Values.elasticsearch.host | quote }}
+            - name: ELASTICSEARCH_PORT
+              value: {{ .Values.elasticsearch.port | quote }}
+            - name: ELASTICSEARCH_WRITER_USER
+              value: {{ .Values.elasticsearch.writerUsername | quote }}
+            - name: ELASTICSEARCH_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.elasticsearch.secretName }}
+                  key: {{ .Values.elasticsearch.passwordKey }}
+            - name: FLUENT_BIT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.elasticsearch.secretName }}
+                  key: {{ .Values.elasticsearch.writerPasswordKey }}
+          volumeMounts:
+            - name: config
+              mountPath: /config
+              readOnly: true
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+      volumes:
+        - name: config
+          configMap:
+            name: fluent-bit-index-config
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fluent-bit-index-config
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+data:
+  writer-role.json: |
+    {
+      "indices": [
+        {
+          "names": ["{{ .Values.elasticsearch.indexPrefix }}-*"],
+          "privileges": ["auto_configure", "create_doc", "view_index_metadata"]
+        }
+      ]
+    }
+  ilm-policy.json: |
+    {
+      "policy": {
+        "phases": {
+          "delete": {
+            "min_age": {{ .Values.elasticsearch.retention | quote }},
+            "actions": {
+              "delete": {}
+            }
+          }
+        }
+      }
+    }
+  index-template.json: |
+    {
+      "index_patterns": ["{{ .Values.elasticsearch.indexPrefix }}-*"],
+      "priority": 500,
+      "template": {
+        "settings": {
+          "index.number_of_shards": 1,
+          "index.number_of_replicas": 0,
+          "index.lifecycle.name": "kubernetes-logs-retention"
+        },
+        "mappings": {
+          "properties": {
+            "@timestamp": {"type": "date"},
+            "stream": {"type": "keyword"},
+            "kubernetes": {
+              "properties": {
+                "namespace_name": {"type": "keyword"},
+                "pod_name": {"type": "keyword"},
+                "container_name": {"type": "keyword"},
+                "host": {"type": "keyword"}
+              }
+            }
+          }
+        }
+      }
+    }
