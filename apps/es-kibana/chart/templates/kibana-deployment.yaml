@@ -1,0 +1,95 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kibana
+spec:
+  replicas: {{ .Values.kibana.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: kibana
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: kibana
+    spec:
+      initContainers:
+        - name: configure-kibana-system-password
+          image: curlimages/curl:8.12.1
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+          command:
+            - /bin/sh
+            - -ec
+            - |
+              until curl --silent --fail \
+                --user "elastic:${ELASTIC_PASSWORD}" \
+                http://elasticsearch:9200/ >/dev/null; do
+                sleep 5
+              done
+              curl --fail --silent --show-error \
+                --user "elastic:${ELASTIC_PASSWORD}" \
+                --request PUT \
+                --header 'Content-Type: application/json' \
+                --data "{\"password\":\"${KIBANA_SYSTEM_PASSWORD}\"}" \
+                http://elasticsearch:9200/_security/user/kibana_system/_password
+          env:
+            - name: ELASTIC_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.auth.elasticSecret }}
+                  key: {{ .Values.auth.elasticPasswordKey }}
+            - name: KIBANA_SYSTEM_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.auth.elasticSecret }}
+                  key: {{ .Values.auth.kibanaSystemPasswordKey }}
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+      containers:
+        - name: kibana
+          image: "{{ .Values.kibana.image }}:{{ .Values.kibana.version }}"
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+          ports:
+            - name: http
+              containerPort: 5601
+          env:
+            - name: SERVER_HOST
+              value: 0.0.0.0
+            - name: SERVER_PUBLICBASEURL
+              value: {{ .Values.kibana.publicUrl | quote }}
+            - name: ELASTICSEARCH_HOSTS
+              value: http://elasticsearch:9200
+            - name: ELASTICSEARCH_USERNAME
+              value: kibana_system
+            - name: ELASTICSEARCH_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.auth.elasticSecret }}
+                  key: {{ .Values.auth.kibanaSystemPasswordKey }}
+          startupProbe:
+            httpGet:
+              path: /api/status
+              port: http
+            periodSeconds: 10
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /api/status
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/status
+              port: http
+            periodSeconds: 20
+          resources:
+            {{- toYaml .Values.kibana.resources | nindent 12 }}
