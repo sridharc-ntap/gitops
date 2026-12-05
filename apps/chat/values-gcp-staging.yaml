@@ -5,6 +5,10 @@ secret:
   name: litellm-secret
   apiKey: api-key
 
+reflex:
+  apiUrl: http://chat-staging.dummydomain.com
+  deployUrl: http://chat-staging.dummydomain.com
+
 image:
   repository: asia-south1-docker.pkg.dev/project-2cd45bec-001a-4a8c-bbd/litellm-repo/chat
   tag: v0.1.0
