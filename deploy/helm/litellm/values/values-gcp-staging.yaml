@@ -411,6 +411,11 @@ gateway:
             model: vertex_ai/gemini-3.5-flash-lite
             vertex_project: "project-2cd45bec-001a-4a8c-bbd"
             vertex_location: global
+      mcp_servers:
+        es-mcp-server-staging:
+          alias: es_mcp
+          transport: http
+          url: http://es-mcp.es-mcp-server-staging.svc.cluster.local:8080/mcp
   # Serve Prometheus /metrics from a `metrics` sidecar container (same image,
   # `python -m litellm.proxy.prometheus_metrics_server`) that aggregates the
   # workers' PROMETHEUS_MULTIPROC_DIR samples over a shared emptyDir, so a
