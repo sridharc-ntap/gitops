@@ -412,7 +412,7 @@ gateway:
             vertex_project: "project-2cd45bec-001a-4a8c-bbd"
             vertex_location: global
       mcp_servers:
-        es-mcp-server-staging:
+        es_mcp:
           alias: es_mcp
           transport: http
           url: http://es-mcp.es-mcp-server-staging.svc.cluster.local:8080/mcp
