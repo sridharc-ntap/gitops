@@ -1,19 +1,19 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: es-mcp-server-staging
+  name: es-kibana
   namespace: gitops
 spec:
   project: default
   destination:
     server: https://kubernetes.default.svc
-    namespace: es-mcp-server-staging
+    namespace: es-kibana
   source:
     repoURL: https://github.com/sridharc-ntap/gitops.git
     targetRevision: master
-    path: apps/es-mcp-server/chart
+    path: deploy/helm/es-kibana/chart
     helm:
-      releaseName: es-mcp-server
+      releaseName: es-kibana
   syncPolicy:
     automated:
       prune: true

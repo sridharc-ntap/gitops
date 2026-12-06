@@ -11,7 +11,7 @@ spec:
   source:
     repoURL: https://github.com/sridharc-ntap/gitops.git
     targetRevision: master
-    path: apps/fluent-bit/chart
+    path: deploy/helm/fluent-bit/chart
     helm:
       releaseName: fluent-bit
   syncPolicy:
