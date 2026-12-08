@@ -55,14 +55,14 @@ spec:
                 --request PUT \
                 --header 'Content-Type: application/json' \
                 --data-binary @/config/ilm-policy.json \
-                "http://${ELASTICSEARCH_HOST}:${ELASTICSEARCH_PORT}/_ilm/policy/kubernetes-logs-retention"
+                "http://${ELASTICSEARCH_HOST}:${ELASTICSEARCH_PORT}/_ilm/policy/logs-k8s-retention"
 
               curl --fail --silent --show-error \
                 --user "elastic:${ELASTICSEARCH_PASSWORD}" \
                 --request PUT \
                 --header 'Content-Type: application/json' \
                 --data-binary @/config/index-template.json \
-                "http://${ELASTICSEARCH_HOST}:${ELASTICSEARCH_PORT}/_index_template/kubernetes-logs"
+                "http://${ELASTICSEARCH_HOST}:${ELASTICSEARCH_PORT}/_index_template/logs-k8s"
           env:
             - name: ELASTICSEARCH_HOST
               value: {{ .Values.elasticsearch.host | quote }}
@@ -133,7 +133,7 @@ data:
         "settings": {
           "index.number_of_shards": 1,
           "index.number_of_replicas": 0,
-          "index.lifecycle.name": "kubernetes-logs-retention"
+          "index.lifecycle.name": "{{ .Values.elasticsearch.indexPrefix }}-retention"
         },
         "mappings": {
           "properties": {

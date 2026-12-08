@@ -6,7 +6,7 @@ from each GKE Autopilot node. The `/var/log` hostPath is mounted read-only;
 Fluent Bit's tail database and buffers use a writable `emptyDir`.
 
 Fluent Bit sends logs to the internal `elasticsearch` Service, not the public
-Ingress. It writes daily `kubernetes-logs-YYYY.MM.DD` indices. A Sync hook
+Ingress. It writes daily `logs-k8s-YYYY.MM.DD` indices. A Sync hook
 creates a dedicated `fluent-bit` Elasticsearch user and role, an index
 template, and an ILM policy that deletes indices after seven days. The agent
 does not use the Elasticsearch superuser credentials for writes.
@@ -51,7 +51,7 @@ In another terminal, query an index with the `elastic` username and the
 
 ```bash
 curl -u elastic:'<elastic-password>' \
-  'http://localhost:9200/kubernetes-logs-*/_search?pretty'
+  'http://localhost:9200/logs-k8s-*/_search?pretty'
 ```
 
 GKE Autopilot permits read-only `/var/log` hostPath access; the DaemonSet

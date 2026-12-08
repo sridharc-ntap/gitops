@@ -9,7 +9,7 @@ http://es-mcp-server-staging.dummydomain.com/mcp
 ```
 
 The MCP server connects to the `es-kibana` Elasticsearch Service with a
-read-only API key limited to `kubernetes-logs-*`. Create the Secret before
+read-only API key limited to `logs-k8s-*`. Create the Secret before
 syncing the application.
 
 The ingress currently has no TLS or client authentication. The MCP endpoint
@@ -37,13 +37,26 @@ ES_PASSWORD="$(kubectl -n es-kibana get secret es-kibana-credentials \
 
 ES_API_KEY="$(
   curl --silent --show-error --fail \
-    --user "elastic:${ES_PASSWORD}" \
+    --user "elastic:xxxx" \
     --header 'Content-Type: application/json' \
     --request POST \
-    --data '{"name":"es-mcp-logs-reader","expiration":"90d","role_descriptors":{"es_mcp_logs_reader":{"cluster":["monitor"],"indices":[{"names":["kubernetes-logs-*"],"privileges":["read","view_index_metadata"]}]}}}' \
-    http://127.0.0.1:9200/_security/api_key |
-  python3 -c 'import json,sys; print(json.load(sys.stdin)["encoded"])'
-)"
+    --data '{
+      "name": "es-mcp-logs-reader",
+      "expiration": "90d",
+      "role_descriptors": {
+        "es_mcp_logs_reader": {
+          "cluster": ["monitor"],
+          "indices": [
+            {
+              "names": ["logs-k8s*"],
+              "privileges": ["read", "view_index_metadata", "monitor"]
+            }
+          ]
+        }
+      }
+    }' \
+    http://es.dummydomain.com/_security/api_key |
+python3 -c 'import json,sys; print(json.load(sys.stdin)["encoded"])')"
 
 kubectl create namespace es-mcp-server-staging \
   --dry-run=client -o yaml | kubectl apply -f -

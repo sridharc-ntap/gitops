@@ -10,7 +10,7 @@ elasticsearch:
   passwordKey: elastic-password
   writerPasswordKey: fluent-bit-password
   writerUsername: fluent-bit
-  indexPrefix: kubernetes-logs
+  indexPrefix: logs-k8s
   retention: 7d
 
 resources:
