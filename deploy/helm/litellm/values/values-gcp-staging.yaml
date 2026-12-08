@@ -356,7 +356,7 @@ database:
 # `ssl_cert_reqs` / `ssl_ca_certs` query parameters there instead.
 redis:
   cluster: false
-  host: "10.69.238.139"
+  host: "10.42.4.163"
   port: 6379
   ssl: false
   sslCertReqs: ""

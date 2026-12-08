@@ -3,6 +3,8 @@ kind: Application
 metadata:
   name: litellm-staging
   namespace: gitops
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
 spec:
   project: default
   destination:
