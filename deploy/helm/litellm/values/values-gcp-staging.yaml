@@ -32,7 +32,7 @@ fullnameOverride: ""
 # docker.litellm.ai/berriai/litellm.
 image:
   repository: ghcr.io/berriai/litellm
-  tag: "v1.111.1"
+  tag: "v1.112.0"
   pullPolicy: IfNotPresent
   digest: ""
 
