@@ -80,7 +80,7 @@ ingress:
     nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
     nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
     nginx.ingress.kubernetes.io/proxy-buffering: "off"
-  host: "litellm-staging.dummydomain.com"       # optional; if set, becomes the single ingress rule's host
+  host: "litellm-prod.dummydomain.com"       # optional; if set, becomes the single ingress rule's host
   componentHosts:
     ui: ""
     backend: ""
