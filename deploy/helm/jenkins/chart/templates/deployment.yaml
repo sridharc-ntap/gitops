@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jenkins
+  labels:
+    app: jenkins
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: jenkins
+  template:
+    metadata:
+      labels:
+        app: jenkins
+    spec:
+      serviceAccountName: {{ .Values.serviceAccount.controller }}
+      automountServiceAccountToken: true
+      containers:
+        - name: jenkins
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext:
+            runAsUser: 0
+          ports:
+            - containerPort: {{ .Values.service.webPort }}
+              name: web-ui
+            - containerPort: {{ .Values.service.agentPort }}
+              name: agent-sync
+          volumeMounts:
+            - name: jenkins-storage
+              mountPath: /var/jenkins_home
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+      volumes:
+        - name: jenkins-storage
+          persistentVolumeClaim:
+            claimName: {{ .Values.persistence.claimName }}

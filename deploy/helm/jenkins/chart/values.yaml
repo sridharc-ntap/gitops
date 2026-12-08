@@ -1,0 +1,34 @@
+image:
+  repository: jenkins/jenkins
+  tag: lts-jdk17
+  pullPolicy: IfNotPresent
+
+persistence:
+  claimName: jenkins-pvc
+  storageClassName: standard-rwo
+  size: 10Gi
+
+serviceAccount:
+  controller: jenkins
+  agent: jenkins-agent
+
+resources:
+  requests:
+    memory: 2Gi
+    cpu: 500m
+  limits:
+    memory: 2Gi
+    cpu: 500m
+
+service:
+  name: jenkins-service
+  type: ClusterIP
+  webPort: 8080
+  agentPort: 50000
+
+ingress:
+  enabled: true
+  className: nginx
+  host: jenkins.dummydomain.com
+  path: /
+  pathType: Prefix

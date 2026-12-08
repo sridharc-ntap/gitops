@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: jenkins
+  namespace: gitops
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: infra
+  sources:
+    - repoURL: https://github.com/sridharc-ntap/gitops.git
+      targetRevision: master
+      path: deploy/helm/jenkins/chart
+      helm:
+        releaseName: jenkins
+        valueFiles:
+          - $values/deploy/helm/jenkins/values/values-gcp-prod.yaml
+    - repoURL: https://github.com/sridharc-ntap/gitops.git
+      targetRevision: master
+      ref: values
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
