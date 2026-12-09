@@ -11,16 +11,13 @@ spec:
     server: https://kubernetes.default.svc
     namespace: litellm-prod
   sources:
-    - repoURL: https://github.com/sridharc-ntap/litellm.git
+    - repoURL: https://github.com/sridharc-ntap/gitops.git
       targetRevision: "v1.0.0"
-      path: deploy/helm/litellm
+      path: deploy/helm/litellm/chart
       helm:
         releaseName: prod
         valueFiles:
           - $values/deploy/helm/litellm/values/values-gcp-prod.yaml
-    - repoURL: https://github.com/sridharc-ntap/gitops.git
-      targetRevision: master
-      ref: values
   syncPolicy:
     automated:
       prune: true

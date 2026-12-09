@@ -11,16 +11,13 @@ spec:
     server: https://kubernetes.default.svc
     namespace: litellm-staging
   sources:
-    - repoURL: https://github.com/sridharc-ntap/litellm.git
+    - repoURL: https://github.com/sridharc-ntap/gitops.git
       targetRevision: "master"
-      path: deploy/helm/litellm
+      path: deploy/helm/litellm/chart
       helm:
         releaseName: staging
         valueFiles:
           - $values/deploy/helm/litellm/values/values-gcp-staging.yaml
-    - repoURL: https://github.com/sridharc-ntap/gitops.git
-      targetRevision: master
-      ref: values
   syncPolicy:
     automated:
       prune: true
