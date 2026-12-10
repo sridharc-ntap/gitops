@@ -281,7 +281,7 @@ database:
     # Azure Database for PostgreSQL with a Microsoft Entra ID token; mutually exclusive with useIAMAuth
     useAzureEntraAuth: false
     passwordSecret:
-      name: litellm-dev-writer-secret
+      name: litellm-writer-secret
       usernameKey: username
       passwordKey: password
       hostKey: "" # Secret key containing the writer database host
@@ -356,7 +356,7 @@ database:
 # `ssl_cert_reqs` / `ssl_ca_certs` query parameters there instead.
 redis:
   cluster: false
-  host: "10.148.75.51"
+  host: ""
   port: 6379
   ssl: false
   sslCertReqs: ""
