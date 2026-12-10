@@ -1,0 +1,5 @@
+kubectl create -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml -n gitops
+kubectl patch configmap argocd-cm -n gitops --type merge -p '{"data":{"kustomize.buildOptions":"--enable-helm"}}'
+kubectl -n gitops patch configmap argocd-cmd-params-cm --type merge -p '{"data":{"server.insecure":"true"}}'
+kubectl rollout restart deployment argocd-repo-server argocd-server -n gitops
+kubectl rollout restart statefulset argocd-application-controller -n gitops
