@@ -273,7 +273,7 @@ billingMetrics:
 # own PostgreSQL (managed or self hosted) and its credentials Secret.
 database:
   writer:
-    host: "10.32.0.3"
+    host: "10.121.0.3"
     port: 5432
     dbname: "litellm-prod"
     schema: ""
@@ -356,7 +356,7 @@ database:
 # `ssl_cert_reqs` / `ssl_ca_certs` query parameters there instead.
 redis:
   cluster: false
-  host: "10.112.108.155"
+  host: "10.225.69.195"
   port: 6379
   ssl: false
   sslCertReqs: ""
