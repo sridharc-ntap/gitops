@@ -273,7 +273,7 @@ billingMetrics:
 # own PostgreSQL (managed or self hosted) and its credentials Secret.
 database:
   writer:
-    host: "10.121.0.3"
+    host: "10.178.0.3"
     port: 5432
     dbname: "litellm-dev"
     schema: ""
