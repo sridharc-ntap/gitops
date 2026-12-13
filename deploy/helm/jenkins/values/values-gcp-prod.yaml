@@ -1,6 +1,6 @@
 image:
   repository: jenkins/jenkins
-  tag: lts-jdk17
+  tag: "lts-jdk21"
   pullPolicy: IfNotPresent
 
 persistence:
@@ -15,7 +15,7 @@ serviceAccount:
 env:
   - name: JAVA_OPTS
     value: "-Dhudson.security.csrf.GlobalCrumbExclusionFilter.DISABLED=true"
-    
+
 resources:
   requests:
     memory: 2Gi
@@ -36,3 +36,9 @@ ingress:
   host: jenkins.dummydomain.com
   path: /
   pathType: Prefix
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    nginx.ingress.kubernetes.io/configuration-snippet: |
+      proxy_set_header X-Forwarded-Proto https;
+      proxy_set_header X-Forwarded-Port 443;

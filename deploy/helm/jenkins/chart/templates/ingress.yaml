@@ -5,6 +5,10 @@ metadata:
   name: jenkins
   labels:
     app: jenkins
+  {{- with .Values.ingress.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
 spec:
   ingressClassName: {{ .Values.ingress.className | quote }}
   rules:
