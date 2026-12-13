@@ -19,10 +19,10 @@ env:
 resources:
   requests:
     memory: 2Gi
-    cpu: 500m
+    cpu: 1000m
   limits:
     memory: 2Gi
-    cpu: 500m
+    cpu: 1000m
 
 service:
   name: jenkins-service
