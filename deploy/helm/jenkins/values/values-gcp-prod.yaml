@@ -12,6 +12,10 @@ serviceAccount:
   controller: jenkins
   agent: jenkins-agent
 
+env:
+  - name: JAVA_OPTS
+    value: "-Dhudson.security.csrf.GlobalCrumbExclusionFilter.DISABLED=true"
+    
 resources:
   requests:
     memory: 2Gi
