@@ -17,11 +17,18 @@ spec:
       serviceAccountName: {{ .Values.serviceAccount.controller }}
       automountServiceAccountToken: true
       containers:
+        initContainers:
+          - name: fix-permissions
+            image: busybox:latest
+            command: ["sh", "-c", "chown -R 1000:1000 /var/jenkins_home"]
+            volumeMounts:
+              - name: jenkins-storage
+                mountPath: /var/jenkins_home
         - name: jenkins
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           securityContext:
-            runAsUser: 0
+            runAsUser: 1000
           ports:
             - containerPort: {{ .Values.service.webPort }}
               name: web-ui
