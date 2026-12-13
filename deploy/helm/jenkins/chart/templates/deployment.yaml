@@ -16,14 +16,14 @@ spec:
     spec:
       serviceAccountName: {{ .Values.serviceAccount.controller }}
       automountServiceAccountToken: true
+      initContainers:
+        - name: fix-permissions
+          image: busybox:latest
+          command: ["sh", "-c", "chown -R 1000:1000 /var/jenkins_home"]
+          volumeMounts:
+            - name: jenkins-storage
+              mountPath: /var/jenkins_home
       containers:
-        initContainers:
-          - name: fix-permissions
-            image: busybox:latest
-            command: ["sh", "-c", "chown -R 1000:1000 /var/jenkins_home"]
-            volumeMounts:
-              - name: jenkins-storage
-                mountPath: /var/jenkins_home
         - name: jenkins
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
