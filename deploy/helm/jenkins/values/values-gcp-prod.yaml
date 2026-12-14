@@ -37,10 +37,6 @@ ingress:
   path: /
   pathType: Prefix
   annotations:
-    annotations:
     nginx.ingress.kubernetes.io/backend-protocol: "HTTP"
     nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
     nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
-    nginx.ingress.kubernetes.io/configuration-snippet: |
-      proxy_set_header X-Forwarded-Proto http;
-      proxy_set_header X-Forwarded-Port 8080;
